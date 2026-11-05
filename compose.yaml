@@ -1,0 +1,30 @@
+name: biai-crm-demo
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.46.4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      GENERIC_TIMEZONE: Asia/Dhaka
+      TZ: Asia/Dhaka
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./:/project:ro
+  dashboard:
+    image: node:24-alpine
+    restart: unless-stopped
+    working_dir: /app
+    command: ["node", "server.cjs"]
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      N8N_BASE_URL: http://n8n:5678
+      CRM_HOST: 0.0.0.0
+    volumes:
+      - ./:/app:ro
+    depends_on:
+      - n8n
+volumes:
+  n8n_data:

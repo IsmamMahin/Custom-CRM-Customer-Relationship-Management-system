@@ -1,0 +1,7 @@
+# BIAI CRM — submission note
+
+I built an enquiry desk using n8n, a small local dashboard, and Gemma 4 31B cloud through Ollama. It turns pasted Bangla, Banglish and English enquiries into reviewable contact details and reply drafts, then tracks sales contacts through New, Contacted, Interested, Paid and Lost. Every original message is retained. Repeated enquiries from the same phone share a contact; support, spam and job requests remain visible in separate queues. Missing contact details and 48-hour follow-ups are highlighted.
+
+AI is used for extraction, programme/category interpretation, language-matched drafting and a manually requested pipeline snapshot. Codex helped implement the workflows, dashboard, documentation and checks. I deliberately avoided inventing course facts or marking claimed payments as verified. A human reviews the draft and explicitly confirms any Paid transition. The 20 provided enquiries are the only demonstration data.
+
+Google Sheets sync is prepared as an optional manual upsert workflow; credentials and the destination spreadsheet still need configuration. The demo does not send messages or ingest live social inboxes. It uses n8n static data for a single operator; before production I would move storage to a transactional database, add authentication and concurrent-write protection, and connect a verified course FAQ so replies can include accurate fees and dates. I would also add scheduled, owner-specific reminders. A short Loom walkthrough accompanies the final submission.
