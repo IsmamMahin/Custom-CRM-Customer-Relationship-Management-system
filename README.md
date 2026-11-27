@@ -1,4 +1,4 @@
-# BIAI Enquiry Desk — Task 1
+# CRM-Customer Relationship Management System
 
 To share or install on another Windows PC, start with **RUN-ON-ANOTHER-PC.md**. It uses the included Docker Compose file and requires no separate Node.js installation.
 
