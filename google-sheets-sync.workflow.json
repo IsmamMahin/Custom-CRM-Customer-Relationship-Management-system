@@ -1,6 +1,10 @@
 {
   "id": "BIAICRMSheetsSync",
   "name": "BIAI CRM — Optional Google Sheets Sync (configure first)",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
   "nodes": [
     {
       "id": "191a19cd-7de4-4122-b7da-5a12f5f180dc",
@@ -29,8 +33,7 @@
         "specifyBody": "json",
         "jsonBody": "{\"action\":\"list\"}",
         "options": {}
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
       "id": "4a6f11c7-41f8-4c2f-ac05-43237379887c",
@@ -42,9 +45,8 @@
         0
       ],
       "parameters": {
-        "jsCode": "if (!Array.isArray($json.contacts)) throw new Error('CRM returned no contact list.');\nif (!$json.contacts.length) return [{json:{noContacts:true}}];\nreturn ($json.contacts||[]).map(({history,identity,...c})=>({json:{...c,enquiry_count:history.length,history_json:JSON.stringify(history)}}));"
-      },
-      "onError": "continueErrorOutput"
+        "jsCode": "return ($json.contacts||[]).map(({history,identity,...c})=>({json:{...c,enquiry_count:history.length,history_json:JSON.stringify(history)}}));"
+      }
     },
     {
       "id": "9222e77f-3cf5-46dd-89fb-ad811098fa63",
@@ -52,8 +54,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        970,
-        -40
+        720,
+        0
       ],
       "parameters": {
         "operation": "appendOrUpdate",
@@ -78,9 +80,7 @@
           "convertFieldsToString": true
         },
         "options": {}
-      },
-      "onError": "continueErrorOutput",
-      "alwaysOutputData": true
+      }
     },
     {
       "id": "8a109cd6-60fb-4cc6-b8d9-7b724b3fd0c1",
@@ -92,143 +92,9 @@
         -240
       ],
       "parameters": {
-        "content": "## Optional — configure before executing\nAdd Google Sheets OAuth credential, spreadsheet ID and Contacts tab.\nCopy the headers from sheets-headers.csv into row 1.\nThis is a manual, one-way snapshot, upserted by id.\nPhone column must be plain text. CRM remains the source of truth.\n\nPublish after setup to enable **Sync to Google Sheets** in the dashboard. The manual trigger remains available.",
+        "content": "## Optional — configure before executing\nAdd Google Sheets OAuth credential, spreadsheet ID and Contacts tab.\nCopy the headers from sheets-headers.csv into row 1.\nThis is a manual, one-way snapshot, upserted by id.\nPhone column must be plain text. CRM remains the source of truth.",
         "width": 640,
-        "height": 245
-      }
-    },
-    {
-      "id": "394c27a5-67ce-41db-95b9-79e1b3968b1e",
-      "name": "Dashboard sync request",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2.1,
-      "position": [
-        -440,
-        240
-      ],
-      "parameters": {
-        "httpMethod": "POST",
-        "path": "biai-crm-sheets-sync",
-        "responseMode": "responseNode",
-        "options": {}
-      },
-      "webhookId": "b7c1b003-b202-4afc-a108-218e49b730df"
-    },
-    {
-      "id": "217ae19f-f11c-4935-b0b0-a0cf71056dc1",
-      "name": "Valid sync request?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        -220,
-        240
-      ],
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
-            {
-              "id": "02c9e774-5b33-4167-a35a-ad7a652cebff",
-              "leftValue": "={{ $json.body?.action === \"sync\" && /^application\\/json(?:\\s*;|$)/i.test($json.headers[\"content-type\"] || \"\") }}",
-              "rightValue": true,
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      }
-    },
-    {
-      "id": "540dc701-9993-455a-b433-00f3b87d20f2",
-      "name": "Reject invalid sync request",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.4,
-      "position": [
-        20,
-        400
-      ],
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "{\"error\":\"Expected a Google Sheets sync request.\"}",
-        "options": {
-          "responseCode": 400
-        }
-      }
-    },
-    {
-      "id": "4171f1d0-3219-41fd-9c53-d50bcd5a3855",
-      "name": "Any contacts to sync?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        720,
-        0
-      ],
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
-            {
-              "id": "31f2000b-075d-423d-94f3-78eed5892499",
-              "leftValue": "={{ $json.noContacts !== true }}",
-              "rightValue": true,
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      }
-    },
-    {
-      "id": "c93c7318-c61f-48d9-a813-e61c21b67e9a",
-      "name": "Return sync result",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.4,
-      "position": [
-        1230,
-        0
-      ],
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ { synced: $(\"One row per contact\").all().filter(item => item.json.noContacts !== true).length } }}",
-        "options": {
-          "responseCode": 200
-        }
-      }
-    },
-    {
-      "id": "16ce27e9-0b08-4e36-88a8-70858c5239a5",
-      "name": "Return sync failure",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.4,
-      "position": [
-        1230,
-        240
-      ],
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "{\"error\":\"Google Sheets sync failed. Check the latest execution of the Sheets sync workflow in n8n.\"}",
-        "options": {
-          "responseCode": 502
-        }
+        "height": 200
       }
     }
   ],
@@ -252,13 +118,6 @@
             "type": "main",
             "index": 0
           }
-        ],
-        [
-          {
-            "node": "Return sync failure",
-            "type": "main",
-            "index": 0
-          }
         ]
       ]
     },
@@ -266,88 +125,12 @@
       "main": [
         [
           {
-            "node": "Any contacts to sync?",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Return sync failure",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Dashboard sync request": {
-      "main": [
-        [
-          {
-            "node": "Valid sync request?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Valid sync request?": {
-      "main": [
-        [
-          {
-            "node": "Read saved CRM contacts",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Reject invalid sync request",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Any contacts to sync?": {
-      "main": [
-        [
-          {
             "node": "Upsert Google Sheets by contact ID",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Return sync result",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Upsert Google Sheets by contact ID": {
-      "main": [
-        [
-          {
-            "node": "Return sync result",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Return sync failure",
             "type": "main",
             "index": 0
           }
         ]
       ]
     }
-  },
-  "settings": {
-    "executionOrder": "v1"
-  },
-  "active": false
+  }
 }

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "BIAILocalOllamaConnection",
+    "name": "BIAI — Ollama on this PC",
+    "type": "ollamaApi",
+    "data": {
+      "baseUrl": "http://host.docker.internal:11434",
+      "apiKey": ""
+    }
+  }
+]

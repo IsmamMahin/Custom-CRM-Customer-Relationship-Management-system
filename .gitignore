@@ -12,3 +12,6 @@ Thumbs.db
 # Local env/logs
 .env
 *.log
+
+# CRM installer marker
+.local-setup-complete

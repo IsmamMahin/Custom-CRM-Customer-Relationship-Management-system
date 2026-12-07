@@ -1,0 +1,829 @@
+{
+  "tested_at": "2026-11-03T15:56:21.637Z",
+  "checks": [
+    "20 enquiries saved",
+    "19 contacts; Rafi deduplicated",
+    "expected routing and programme checks",
+    "sample import idempotency",
+    "stage update and paid verification",
+    "empty input rejected",
+    "AI snapshot generated",
+    "Persistence after n8n container restart: 19 contacts and 20 enquiries"
+  ],
+  "results": [
+    {
+      "id": "1",
+      "name": "Rafi Ahmed",
+      "program": "bootcamp",
+      "category": "sales",
+      "language": "Banglish",
+      "priority": "normal",
+      "reply": "Walaikum Assalam Rafi Ahmed. Amader bootcamp er price ebong payment process jananor jonno amader team khub shiggroi apnar sathe jogajog korbe. Dhonnobad!",
+      "saved_id": "BIAI-001"
+    },
+    {
+      "id": "2",
+      "name": "Tahmina Akter",
+      "program": "fellowship",
+      "category": "sales",
+      "language": "Bangla",
+      "priority": "normal",
+      "reply": "Fellowship program-e agroher jonno dhonnobad. Amader team khub shiggroi apnar sathe jogajog kore shuru hobar tarikh ebong onno details janabe.",
+      "saved_id": "BIAI-002"
+    },
+    {
+      "id": "3",
+      "name": "Mahmud Hasan (Managing Director, Gazipur textile company)",
+      "program": "corporate training",
+      "category": "sales",
+      "language": "English",
+      "priority": "high",
+      "reply": "Hello Mr. Hasan, thank you for reaching out. We would be happy to discuss AI training for your team in Gazipur. Our team will call you this week to understand your requirements and provide a tailored solution.",
+      "saved_id": "BIAI-003"
+    },
+    {
+      "id": "4",
+      "name": "Sabbir",
+      "program": "unknown",
+      "category": "sales",
+      "language": "Banglish",
+      "priority": "normal",
+      "reply": "Hello Sabbir, amader class live hoy naki recorded sheta janar jonno apni kon program e interested sheta bolben ki? Amader team apnake shob details janiye dibe.",
+      "saved_id": "BIAI-004"
+    },
+    {
+      "id": "5",
+      "name": "Nasreen Sultana",
+      "program": "unknown",
+      "category": "sales",
+      "language": "English",
+      "priority": "normal",
+      "reply": "Hello Nasreen, thank you for reaching out. Our team will be ready to discuss available student discounts when you call back tomorrow after 5 PM. We look forward to speaking with you!",
+      "saved_id": "BIAI-005"
+    },
+    {
+      "id": "6",
+      "name": "Ishtiaq",
+      "program": "unknown",
+      "category": "sales",
+      "language": "Banglish",
+      "priority": "normal",
+      "reply": "Hello Ishtiaq, amader course gulo apnake skill develop korte help korbe, kintu amra job guarantee dei na. Details janar jonno amader team er sathe kotha bolun.",
+      "saved_id": "BIAI-006"
+    },
+    {
+      "id": "7",
+      "name": "Farzana Rahman",
+      "program": "unknown",
+      "category": "support",
+      "language": "Bangla",
+      "priority": "high",
+      "reply": "Apnar payment confirmation-er jonno amra dukhito. Amader team khub shiggroi eta check kore apnar sathe jogajog korbe. Dhonnobad.",
+      "saved_id": "BIAI-007"
+    },
+    {
+      "id": "8",
+      "name": "Anika Chowdhury",
+      "program": "unknown",
+      "category": "sales",
+      "language": "English",
+      "priority": "normal",
+      "reply": "Hello Anika, thank you for reaching out. Our team will get back to you shortly to clarify the refund policy and terms. Please stay tuned.",
+      "saved_id": "BIAI-008"
+    },
+    {
+      "id": "9",
+      "name": "Jahid",
+      "program": "unknown",
+      "category": "sales",
+      "language": "Banglish",
+      "priority": "normal",
+      "reply": "Hello Jahid, amader offline class er location shomporke janar jonno dhonnobad. Amader team khub shiggori apnar sathe jogajog kore location confirm kore dibe.",
+      "saved_id": "BIAI-009"
+    },
+    {
+      "id": "10",
+      "name": "Kamrul Islam (HR, a bank in Motijheel)",
+      "program": "corporate training",
+      "category": "sales",
+      "language": "English",
+      "priority": "high",
+      "reply": "Hello Mr. Kamrul, thank you for reaching out. We can certainly provide training for your employees. Our team will contact you shortly to discuss your specific requirements and provide a detailed quote.",
+      "saved_id": "BIAI-010"
+    },
+    {
+      "id": "11",
+      "name": "Earn Crypto Daily",
+      "program": "unknown",
+      "category": "spam",
+      "language": "English",
+      "priority": "normal",
+      "reply": "",
+      "saved_id": "BIAI-011"
+    },
+    {
+      "id": "12",
+      "name": "Rafi Ahmed",
+      "program": "bootcamp",
+      "category": "sales",
+      "language": "Banglish",
+      "priority": "normal",
+      "reply": "Hello Rafi Ahmed, amader bootcamp er pricing details janar jonno please amader sathe thakun, amader team khub shiggroi apnar sathe jogajog korbe ebong shob details janiye dibe.",
+      "saved_id": "BIAI-001"
+    },
+    {
+      "id": "13",
+      "name": "Mim",
+      "program": "unknown",
+      "category": "other",
+      "language": "Bangla",
+      "priority": "normal",
+      "reply": "Apnar interest er jonno dhonnobad. Amader team apnar eligibility check kore khub shiggiri apnar sathe jogajog korbe.",
+      "saved_id": "BIAI-012"
+    },
+    {
+      "id": "14",
+      "name": "Shirin Sultana",
+      "program": "fellowship",
+      "category": "sales",
+      "language": "English",
+      "priority": "normal",
+      "reply": "Hello Shirin, thank you for your interest in our fellowship. To provide the most accurate guidance regarding suitability for non-technical backgrounds, our team will review your profile and get back to you shortly with more details.",
+      "saved_id": "BIAI-013"
+    },
+    {
+      "id": "15",
+      "name": "Tanvir",
+      "program": "unknown",
+      "category": "sales",
+      "language": "Banglish",
+      "priority": "normal",
+      "reply": "Hello Tanvir! Add-on ebong lifetime access niye details janar jonno amader team er sathe kotha bolun, tara apnake shob kichu clear kore diben.",
+      "saved_id": "BIAI-014"
+    },
+    {
+      "id": "16",
+      "name": "Habibur Rahman",
+      "program": "unknown",
+      "category": "support",
+      "language": "English",
+      "priority": "high",
+      "reply": "Dear Habibur Rahman, we sincerely apologize for the inconvenience. Our team is looking into your request for cancellation and refund. We will get back to you as soon as possible to resolve this. Thank you for your patience.",
+      "saved_id": "BIAI-015"
+    },
+    {
+      "id": "17",
+      "name": "Nowshin",
+      "program": "unknown",
+      "category": "sales",
+      "language": "Banglish",
+      "priority": "normal",
+      "reply": "Hello Nowshin, amader certificate regarding details janar jonno please amader team er sathe kotha bolun, tara apnake shob details confirm kore diben.",
+      "saved_id": "BIAI-016"
+    },
+    {
+      "id": "18",
+      "name": "Rezaul Karim (owner, small garment factory)",
+      "program": "corporate training",
+      "category": "sales",
+      "language": "Bangla",
+      "priority": "high",
+      "reply": "Apnar company-r 15 jon employee-r jonno group discount-er bishoye amader team apnar sathe jogajog korbe. Dhonnobad.",
+      "saved_id": "BIAI-017"
+    },
+    {
+      "id": "19",
+      "name": "Samira",
+      "program": "fellowship",
+      "category": "sales",
+      "language": "English",
+      "priority": "normal",
+      "reply": "Hello Samira, thank you for your interest in the fellowship. Please wait a moment while our team confirms the available payment instalment options for you.",
+      "saved_id": "BIAI-018"
+    },
+    {
+      "id": "20",
+      "name": "Arif Hossain",
+      "program": "unknown",
+      "category": "job",
+      "language": "English",
+      "priority": "normal",
+      "reply": "Hello Arif, thank you for your interest in joining our team. Please share your updated CV and portfolio with our HR department or keep an eye on our official LinkedIn page for open internship positions.",
+      "saved_id": "BIAI-019"
+    }
+  ],
+  "snapshot": {
+    "contacts": [
+      {
+        "id": "BIAI-001",
+        "identity": "phone:01711000001",
+        "name": "Rafi Ahmed",
+        "phone": "01711000001",
+        "channel": "WhatsApp",
+        "program": "bootcamp",
+        "category": "sales",
+        "language": "Banglish",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:55:52.651Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:1",
+            "sample_id": "1",
+            "channel": "WhatsApp",
+            "received_at": "2026-10-26T03:12:00Z",
+            "message": "Assalamualaikum, apnader 3 day bootcamp er price koto? Payment kibhabe korbo?",
+            "summary": "Inquiry about 3-day bootcamp price and payment method.",
+            "reply": "Walaikum Assalam Rafi Ahmed. Amader bootcamp er price ebong payment process jananor jonno amader team khub shiggroi apnar sathe jogajog korbe. Dhonnobad!",
+            "category": "sales",
+            "program": "bootcamp"
+          },
+          {
+            "event_id": "sample:12",
+            "sample_id": "12",
+            "channel": "WhatsApp",
+            "received_at": "2026-10-27T03:05:00Z",
+            "message": "Bootcamp er price ta bolen please",
+            "summary": "Inquiry about bootcamp pricing.",
+            "reply": "Hello Rafi Ahmed, amader bootcamp er pricing details janar jonno please amader sathe thakun, amader team khub shiggroi apnar sathe jogajog korbe ebong shob details janiye dibe.",
+            "category": "sales",
+            "program": "bootcamp"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:06.881Z",
+        "last_received_at": "2026-10-27T03:05:00Z",
+        "reply": "Hello Rafi Ahmed, amader bootcamp er pricing details janar jonno please amader sathe thakun, amader team khub shiggroi apnar sathe jogajog korbe ebong shob details janiye dibe.",
+        "summary": "Inquiry about bootcamp pricing."
+      },
+      {
+        "id": "BIAI-002",
+        "identity": "source:facebook messenger:tahmina akter",
+        "name": "Tahmina Akter",
+        "phone": "",
+        "channel": "Facebook Messenger",
+        "program": "fellowship",
+        "category": "sales",
+        "language": "Bangla",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:55:53.777Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:2",
+            "sample_id": "2",
+            "channel": "Facebook Messenger",
+            "received_at": "2026-10-26T03:40:00Z",
+            "message": "ফেলোশিপ প্রোগ্রামে ভর্তি হতে চাই। কবে শুরু হবে?",
+            "summary": "The user wants to enroll in the fellowship program and is asking about the start date.",
+            "reply": "Fellowship program-e agroher jonno dhonnobad. Amader team khub shiggroi apnar sathe jogajog kore shuru hobar tarikh ebong onno details janabe.",
+            "category": "sales",
+            "program": "fellowship"
+          }
+        ],
+        "updated_at": "2026-11-03T15:55:53.777Z",
+        "last_received_at": "2026-10-26T03:40:00Z",
+        "reply": "Fellowship program-e agroher jonno dhonnobad. Amader team khub shiggroi apnar sathe jogajog kore shuru hobar tarikh ebong onno details janabe.",
+        "summary": "The user wants to enroll in the fellowship program and is asking about the start date."
+      },
+      {
+        "id": "BIAI-003",
+        "identity": "phone:01711000003",
+        "name": "Mahmud Hasan (Managing Director, Gazipur textile company)",
+        "phone": "01711000003",
+        "channel": "Website form",
+        "program": "corporate training",
+        "category": "sales",
+        "language": "English",
+        "status": "New",
+        "priority": "high",
+        "created_at": "2026-11-03T15:55:54.839Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:3",
+            "sample_id": "3",
+            "channel": "Website form",
+            "received_at": "2026-10-26T04:05:00Z",
+            "message": "I run a 40-person textile company in Gazipur. We want AI training for our team. Can someone call me this week?",
+            "summary": "Managing Director of a textile company seeking AI training for 40 employees.",
+            "reply": "Hello Mr. Hasan, thank you for reaching out. We would be happy to discuss AI training for your team in Gazipur. Our team will call you this week to understand your requirements and provide a tailored solution.",
+            "category": "sales",
+            "program": "corporate training"
+          }
+        ],
+        "updated_at": "2026-11-03T15:55:54.839Z",
+        "last_received_at": "2026-10-26T04:05:00Z",
+        "reply": "Hello Mr. Hasan, thank you for reaching out. We would be happy to discuss AI training for your team in Gazipur. Our team will call you this week to understand your requirements and provide a tailored solution.",
+        "summary": "Managing Director of a textile company seeking AI training for 40 employees."
+      },
+      {
+        "id": "BIAI-004",
+        "identity": "phone:01711000004",
+        "name": "Sabbir",
+        "phone": "01711000004",
+        "channel": "WhatsApp",
+        "program": "unknown",
+        "category": "sales",
+        "language": "Banglish",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:55:56.834Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:4",
+            "sample_id": "4",
+            "channel": "WhatsApp",
+            "received_at": "2026-10-26T04:31:00Z",
+            "message": "Vai class gula live hoy naki recorded? Recording pawa jay?",
+            "summary": "Inquiry about whether classes are live or recorded and if recordings are provided.",
+            "reply": "Hello Sabbir, amader class live hoy naki recorded sheta janar jonno apni kon program e interested sheta bolben ki? Amader team apnake shob details janiye dibe.",
+            "category": "sales",
+            "program": "unknown"
+          }
+        ],
+        "updated_at": "2026-11-03T15:55:56.834Z",
+        "last_received_at": "2026-10-26T04:31:00Z",
+        "reply": "Hello Sabbir, amader class live hoy naki recorded sheta janar jonno apni kon program e interested sheta bolben ki? Amader team apnake shob details janiye dibe.",
+        "summary": "Inquiry about whether classes are live or recorded and if recordings are provided."
+      },
+      {
+        "id": "BIAI-005",
+        "identity": "phone:01711000005",
+        "name": "Nasreen Sultana",
+        "phone": "01711000005",
+        "channel": "Phone call note",
+        "program": "unknown",
+        "category": "sales",
+        "language": "English",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:55:57.817Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:5",
+            "sample_id": "5",
+            "channel": "Phone call note",
+            "received_at": "2026-10-26T05:02:00Z",
+            "message": "Called to ask about student discount. Said she will call again tomorrow after 5 PM.",
+            "summary": "Inquired about student discounts; will call back tomorrow after 5 PM.",
+            "reply": "Hello Nasreen, thank you for reaching out. Our team will be ready to discuss available student discounts when you call back tomorrow after 5 PM. We look forward to speaking with you!",
+            "category": "sales",
+            "program": "unknown"
+          }
+        ],
+        "updated_at": "2026-11-03T15:55:57.817Z",
+        "last_received_at": "2026-10-26T05:02:00Z",
+        "reply": "Hello Nasreen, thank you for reaching out. Our team will be ready to discuss available student discounts when you call back tomorrow after 5 PM. We look forward to speaking with you!",
+        "summary": "Inquired about student discounts; will call back tomorrow after 5 PM."
+      },
+      {
+        "id": "BIAI-006",
+        "identity": "source:facebook comment:ishtiaq",
+        "name": "Ishtiaq",
+        "phone": "",
+        "channel": "Facebook comment",
+        "program": "unknown",
+        "category": "sales",
+        "language": "Banglish",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:55:59.341Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:6",
+            "sample_id": "6",
+            "channel": "Facebook comment",
+            "received_at": "2026-10-26T05:20:00Z",
+            "message": "Ei course korle job pabo?",
+            "summary": "Inquiry about job prospects after completing the course.",
+            "reply": "Hello Ishtiaq, amader course gulo apnake skill develop korte help korbe, kintu amra job guarantee dei na. Details janar jonno amader team er sathe kotha bolun.",
+            "category": "sales",
+            "program": "unknown"
+          }
+        ],
+        "updated_at": "2026-11-03T15:55:59.341Z",
+        "last_received_at": "2026-10-26T05:20:00Z",
+        "reply": "Hello Ishtiaq, amader course gulo apnake skill develop korte help korbe, kintu amra job guarantee dei na. Details janar jonno amader team er sathe kotha bolun.",
+        "summary": "Inquiry about job prospects after completing the course."
+      },
+      {
+        "id": "BIAI-007",
+        "identity": "phone:01711000007",
+        "name": "Farzana Rahman",
+        "phone": "01711000007",
+        "channel": "WhatsApp",
+        "program": "unknown",
+        "category": "support",
+        "language": "Bangla",
+        "status": "New",
+        "priority": "high",
+        "created_at": "2026-11-03T15:56:00.569Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:7",
+            "sample_id": "7",
+            "channel": "WhatsApp",
+            "received_at": "2026-10-26T06:48:00Z",
+            "message": "পেমেন্ট করেছি কিন্তু কোনো কনফার্মেশন পাইনি। আমার নাম ফারজানা রহমান। ২৫ তারিখে বিকাশে দিয়েছি।",
+            "summary": "User paid via bKash on the 25th but has not received payment confirmation.",
+            "reply": "Apnar payment confirmation-er jonno amra dukhito. Amader team khub shiggroi eta check kore apnar sathe jogajog korbe. Dhonnobad.",
+            "category": "support",
+            "program": "unknown"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:00.569Z",
+        "last_received_at": "2026-10-26T06:48:00Z",
+        "reply": "Apnar payment confirmation-er jonno amra dukhito. Amader team khub shiggroi eta check kore apnar sathe jogajog korbe. Dhonnobad.",
+        "summary": "User paid via bKash on the 25th but has not received payment confirmation."
+      },
+      {
+        "id": "BIAI-008",
+        "identity": "phone:01711000008",
+        "name": "Anika Chowdhury",
+        "phone": "01711000008",
+        "channel": "Website form",
+        "program": "unknown",
+        "category": "sales",
+        "language": "English",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:56:01.572Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:8",
+            "sample_id": "8",
+            "channel": "Website form",
+            "received_at": "2026-10-26T07:15:00Z",
+            "message": "Do you offer refunds if I cannot attend after paying?",
+            "summary": "Inquiry regarding the refund policy for non-attendance after payment.",
+            "reply": "Hello Anika, thank you for reaching out. Our team will get back to you shortly to clarify the refund policy and terms. Please stay tuned.",
+            "category": "sales",
+            "program": "unknown"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:01.572Z",
+        "last_received_at": "2026-10-26T07:15:00Z",
+        "reply": "Hello Anika, thank you for reaching out. Our team will get back to you shortly to clarify the refund policy and terms. Please stay tuned.",
+        "summary": "Inquiry regarding the refund policy for non-attendance after payment."
+      },
+      {
+        "id": "BIAI-009",
+        "identity": "source:facebook messenger:jahid",
+        "name": "Jahid",
+        "phone": "",
+        "channel": "Facebook Messenger",
+        "program": "unknown",
+        "category": "sales",
+        "language": "Banglish",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:56:02.799Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:9",
+            "sample_id": "9",
+            "channel": "Facebook Messenger",
+            "received_at": "2026-10-26T08:02:00Z",
+            "message": "Offline class kothay hobe? Mirpur e?",
+            "summary": "Inquiry about the location of offline classes, specifically asking if they are in Mirpur.",
+            "reply": "Hello Jahid, amader offline class er location shomporke janar jonno dhonnobad. Amader team khub shiggori apnar sathe jogajog kore location confirm kore dibe.",
+            "category": "sales",
+            "program": "unknown"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:02.799Z",
+        "last_received_at": "2026-10-26T08:02:00Z",
+        "reply": "Hello Jahid, amader offline class er location shomporke janar jonno dhonnobad. Amader team khub shiggori apnar sathe jogajog kore location confirm kore dibe.",
+        "summary": "Inquiry about the location of offline classes, specifically asking if they are in Mirpur."
+      },
+      {
+        "id": "BIAI-010",
+        "identity": "phone:01711000010",
+        "name": "Kamrul Islam (HR, a bank in Motijheel)",
+        "phone": "01711000010",
+        "channel": "WhatsApp",
+        "program": "corporate training",
+        "category": "sales",
+        "language": "English",
+        "status": "New",
+        "priority": "high",
+        "created_at": "2026-11-03T15:56:04.743Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:10",
+            "sample_id": "10",
+            "channel": "WhatsApp",
+            "received_at": "2026-10-26T08:30:00Z",
+            "message": "Hi, I'm from a bank in Motijheel. Need a quote for training 120 employees. Online or onsite both fine.",
+            "summary": "HR from a bank in Motijheel requesting a quote for training 120 employees (online or onsite).",
+            "reply": "Hello Mr. Kamrul, thank you for reaching out. We can certainly provide training for your employees. Our team will contact you shortly to discuss your specific requirements and provide a detailed quote.",
+            "category": "sales",
+            "program": "corporate training"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:04.743Z",
+        "last_received_at": "2026-10-26T08:30:00Z",
+        "reply": "Hello Mr. Kamrul, thank you for reaching out. We can certainly provide training for your employees. Our team will contact you shortly to discuss your specific requirements and provide a detailed quote.",
+        "summary": "HR from a bank in Motijheel requesting a quote for training 120 employees (online or onsite)."
+      },
+      {
+        "id": "BIAI-011",
+        "identity": "source:facebook comment:earn crypto daily",
+        "name": "Earn Crypto Daily",
+        "phone": "",
+        "channel": "Facebook comment",
+        "program": "unknown",
+        "category": "spam",
+        "language": "English",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:56:05.608Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:11",
+            "sample_id": "11",
+            "channel": "Facebook comment",
+            "received_at": "2026-10-26T09:10:00Z",
+            "message": "Earn 5000 USD every day with our crypto signals! Click bit.ly/xxxx now!!!",
+            "summary": "Crypto signal advertisement spam.",
+            "reply": "",
+            "category": "spam",
+            "program": "unknown"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:05.608Z",
+        "last_received_at": "2026-10-26T09:10:00Z",
+        "reply": "",
+        "summary": "Crypto signal advertisement spam."
+      },
+      {
+        "id": "BIAI-012",
+        "identity": "source:facebook messenger:mim",
+        "name": "Mim",
+        "phone": "",
+        "channel": "Facebook Messenger",
+        "program": "unknown",
+        "category": "other",
+        "language": "Bangla",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:56:08.782Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:13",
+            "sample_id": "13",
+            "channel": "Facebook Messenger",
+            "received_at": "2026-10-27T03:44:00Z",
+            "message": "আমি ক্লাস ৯-এ পড়ি। আমি কি ফ্রি মাস্টারক্লাসে জয়েন করতে পারব?",
+            "summary": "Student in class 9 inquiring about eligibility for the free masterclass.",
+            "reply": "Apnar interest er jonno dhonnobad. Amader team apnar eligibility check kore khub shiggiri apnar sathe jogajog korbe.",
+            "category": "other",
+            "program": "unknown"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:08.782Z",
+        "last_received_at": "2026-10-27T03:44:00Z",
+        "reply": "Apnar interest er jonno dhonnobad. Amader team apnar eligibility check kore khub shiggiri apnar sathe jogajog korbe.",
+        "summary": "Student in class 9 inquiring about eligibility for the free masterclass."
+      },
+      {
+        "id": "BIAI-013",
+        "identity": "phone:01711000013",
+        "name": "Shirin Sultana",
+        "phone": "01711000013",
+        "channel": "Website form",
+        "program": "fellowship",
+        "category": "sales",
+        "language": "English",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:56:09.799Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:14",
+            "sample_id": "14",
+            "channel": "Website form",
+            "received_at": "2026-10-27T04:20:00Z",
+            "message": "Is the fellowship suitable for a non-technical marketing manager? I have 8 years of experience but no coding.",
+            "summary": "Non-technical marketing manager inquiring about fellowship suitability without coding experience.",
+            "reply": "Hello Shirin, thank you for your interest in our fellowship. To provide the most accurate guidance regarding suitability for non-technical backgrounds, our team will review your profile and get back to you shortly with more details.",
+            "category": "sales",
+            "program": "fellowship"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:09.799Z",
+        "last_received_at": "2026-10-27T04:20:00Z",
+        "reply": "Hello Shirin, thank you for your interest in our fellowship. To provide the most accurate guidance regarding suitability for non-technical backgrounds, our team will review your profile and get back to you shortly with more details.",
+        "summary": "Non-technical marketing manager inquiring about fellowship suitability without coding experience."
+      },
+      {
+        "id": "BIAI-014",
+        "identity": "phone:01711000014",
+        "name": "Tanvir",
+        "phone": "01711000014",
+        "channel": "WhatsApp",
+        "program": "unknown",
+        "category": "sales",
+        "language": "Banglish",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:56:11.706Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:15",
+            "sample_id": "15",
+            "channel": "WhatsApp",
+            "received_at": "2026-10-27T05:55:00Z",
+            "message": "Add-on ta ki? Lifetime access mane ki?",
+            "summary": "Inquiry about add-ons and the meaning of lifetime access.",
+            "reply": "Hello Tanvir! Add-on ebong lifetime access niye details janar jonno amader team er sathe kotha bolun, tara apnake shob kichu clear kore diben.",
+            "category": "sales",
+            "program": "unknown"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:11.706Z",
+        "last_received_at": "2026-10-27T05:55:00Z",
+        "reply": "Hello Tanvir! Add-on ebong lifetime access niye details janar jonno amader team er sathe kotha bolun, tara apnake shob kichu clear kore diben.",
+        "summary": "Inquiry about add-ons and the meaning of lifetime access."
+      },
+      {
+        "id": "BIAI-015",
+        "identity": "phone:01711000015",
+        "name": "Habibur Rahman",
+        "phone": "01711000015",
+        "channel": "Phone call note",
+        "program": "unknown",
+        "category": "support",
+        "language": "English",
+        "status": "New",
+        "priority": "high",
+        "created_at": "2026-11-03T15:56:12.756Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:16",
+            "sample_id": "16",
+            "channel": "Phone call note",
+            "received_at": "2026-10-27T06:30:00Z",
+            "message": "Caller wants to cancel his enrolment and get his money back. Very upset. Said he will post about it on Facebook if not solved today.",
+            "summary": "Customer is upset and requesting enrolment cancellation and a refund, threatening to post on social media.",
+            "reply": "Dear Habibur Rahman, we sincerely apologize for the inconvenience. Our team is looking into your request for cancellation and refund. We will get back to you as soon as possible to resolve this. Thank you for your patience.",
+            "category": "support",
+            "program": "unknown"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:12.756Z",
+        "last_received_at": "2026-10-27T06:30:00Z",
+        "reply": "Dear Habibur Rahman, we sincerely apologize for the inconvenience. Our team is looking into your request for cancellation and refund. We will get back to you as soon as possible to resolve this. Thank you for your patience.",
+        "summary": "Customer is upset and requesting enrolment cancellation and a refund, threatening to post on social media."
+      },
+      {
+        "id": "BIAI-016",
+        "identity": "source:facebook messenger:nowshin",
+        "name": "Nowshin",
+        "phone": "",
+        "channel": "Facebook Messenger",
+        "program": "unknown",
+        "category": "sales",
+        "language": "Banglish",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:56:15.527Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:17",
+            "sample_id": "17",
+            "channel": "Facebook Messenger",
+            "received_at": "2026-10-27T07:42:00Z",
+            "message": "Apnader course certificate ta ki govt approved?",
+            "summary": "Inquiry about government approval of the course certificate.",
+            "reply": "Hello Nowshin, amader certificate regarding details janar jonno please amader team er sathe kotha bolun, tara apnake shob details confirm kore diben.",
+            "category": "sales",
+            "program": "unknown"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:15.527Z",
+        "last_received_at": "2026-10-27T07:42:00Z",
+        "reply": "Hello Nowshin, amader certificate regarding details janar jonno please amader team er sathe kotha bolun, tara apnake shob details confirm kore diben.",
+        "summary": "Inquiry about government approval of the course certificate."
+      },
+      {
+        "id": "BIAI-017",
+        "identity": "phone:01711000017",
+        "name": "Rezaul Karim (owner, small garment factory)",
+        "phone": "01711000017",
+        "channel": "WhatsApp",
+        "program": "corporate training",
+        "category": "sales",
+        "language": "Bangla",
+        "status": "New",
+        "priority": "high",
+        "created_at": "2026-11-03T15:56:16.801Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:18",
+            "sample_id": "18",
+            "channel": "WhatsApp",
+            "received_at": "2026-10-27T08:18:00Z",
+            "message": "আমার কোম্পানির ১৫ জন কর্মীর জন্য কি গ্রুপ ডিসকাউন্ট আছে?",
+            "summary": "Inquiry about group discounts for 15 employees of his company.",
+            "reply": "Apnar company-r 15 jon employee-r jonno group discount-er bishoye amader team apnar sathe jogajog korbe. Dhonnobad.",
+            "category": "sales",
+            "program": "corporate training"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:16.801Z",
+        "last_received_at": "2026-10-27T08:18:00Z",
+        "reply": "Apnar company-r 15 jon employee-r jonno group discount-er bishoye amader team apnar sathe jogajog korbe. Dhonnobad.",
+        "summary": "Inquiry about group discounts for 15 employees of his company."
+      },
+      {
+        "id": "BIAI-018",
+        "identity": "phone:01711000018",
+        "name": "Samira",
+        "phone": "01711000018",
+        "channel": "WhatsApp",
+        "program": "fellowship",
+        "category": "sales",
+        "language": "English",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:56:17.951Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:19",
+            "sample_id": "19",
+            "channel": "WhatsApp",
+            "received_at": "2026-10-27T09:09:00Z",
+            "message": "Can I pay in two instalments for the fellowship?",
+            "summary": "Inquiry about paying for the fellowship in two instalments.",
+            "reply": "Hello Samira, thank you for your interest in the fellowship. Please wait a moment while our team confirms the available payment instalment options for you.",
+            "category": "sales",
+            "program": "fellowship"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:17.951Z",
+        "last_received_at": "2026-10-27T09:09:00Z",
+        "reply": "Hello Samira, thank you for your interest in the fellowship. Please wait a moment while our team confirms the available payment instalment options for you.",
+        "summary": "Inquiry about paying for the fellowship in two instalments."
+      },
+      {
+        "id": "BIAI-019",
+        "identity": "phone:01711000019",
+        "name": "Arif Hossain",
+        "phone": "01711000019",
+        "channel": "Website form",
+        "program": "unknown",
+        "category": "job",
+        "language": "English",
+        "status": "New",
+        "priority": "normal",
+        "created_at": "2026-11-03T15:56:19.183Z",
+        "last_contacted_at": null,
+        "history": [
+          {
+            "event_id": "sample:20",
+            "sample_id": "20",
+            "channel": "Website form",
+            "received_at": "2026-10-27T10:00:00Z",
+            "message": "Looking for a job as an AI intern. Where do I apply?",
+            "summary": "Inquiry regarding AI internship application process.",
+            "reply": "Hello Arif, thank you for your interest in joining our team. Please share your updated CV and portfolio with our HR department or keep an eye on our official LinkedIn page for open internship positions.",
+            "category": "job",
+            "program": "unknown"
+          }
+        ],
+        "updated_at": "2026-11-03T15:56:19.183Z",
+        "last_received_at": "2026-10-27T10:00:00Z",
+        "reply": "Hello Arif, thank you for your interest in joining our team. Please share your updated CV and portfolio with our HR department or keep an eye on our official LinkedIn page for open internship positions.",
+        "summary": "Inquiry regarding AI internship application process."
+      }
+    ],
+    "stages": [
+      "New",
+      "Contacted",
+      "Interested",
+      "Paid",
+      "Lost"
+    ],
+    "enquiry_count": 20,
+    "as_of": "2026-11-03T15:56:19.257Z"
+  },
+  "summary": "**BIAI CRM Weekly Snapshot**\n*As of: 2026-11-03*\n\n**Pipeline Overview (All-Time)**\n*   **Total Contacts:** 19\n*   **Categories:** Sales (14), Support (2), Job (1), Other (1), Spam (1)\n*   **Programs:** Corporate Training (3), Fellowship (3), Bootcamp (1), Unknown (11)\n*   **High Priority Leads:** 4 (Corporate Training x2, Support x2)\n\n**Recent Activity (Past 7 Days)**\n*   **Messages Received:** 0 (All provided history dates are from 2026-10-26 to 2026-10-27).\n\n**Critical Alerts**\n*   **Overdue Follow-ups:** All 19 contacts are marked as \"New\" status. High-priority requests from Oct 26-27 (e.g., Corporate quotes for 120 employees and refund threats) remain unresolved.\n*   **Missing Phone Numbers:** 4 contacts (Tahmina Akter, Ishtiaq, Jahid, Nowshin).\n\n**Prioritized Actions**\n1.  **Urgent Support:** Resolve Habibur Rahman's refund request to prevent social media escalation.\n2.  **High-Value Sales:** Provide quotes/calls to Kamrul Islam (120 employees) and Mahmud Hasan (40 employees).\n3.  **Payment Resolution:** Confirm bKash payment for Farzana Rahman."
+}

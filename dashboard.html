@@ -1,76 +1,549 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIAI • Enquiry desk</title>
-<style>
-:root{--bg:#f5f5f0;--ink:#20352c;--muted:#718077;--green:#285b43;--line:#dce1d8;--gold:#dfb75f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Segoe UI',Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 14px;background:white;color:var(--ink)}button:hover{border-color:var(--green)}button:disabled{opacity:.45;cursor:wait}.primary{background:var(--green);color:white;border-color:var(--green)}header{display:flex;align-items:center;justify-content:space-between;background:#163e2d;color:white;padding:23px 4vw}header h1{font-size:23px;margin:0;letter-spacing:-.6px}header p{margin:3px 0 0;color:#c4d7c9;font-size:12px}.logo{display:flex;align-items:center;gap:14px}.mark{background:var(--gold);color:#163e2d;font-weight:900;padding:10px;border-radius:12px}main{max-width:1600px;padding:25px 4vw;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:var(--muted);font-weight:700}h2{font-size:25px;letter-spacing:-.7px;margin:4px 0}p{margin:6px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stat{border:1px solid var(--line);background:white;border-radius:12px;padding:15px 20px}.stat b{display:block;font-size:29px;font-weight:600}.stat span{color:var(--muted);font-size:12px}.workspace{display:grid;grid-template-columns:340px 1fr;gap:24px}.panel{border:1px solid var(--line);background:white;border-radius:12px;padding:20px}.panel h3{margin:0 0 14px;font-size:16px}.panel p{font-size:12px;color:var(--muted)}label{display:block;font-size:12px;font-weight:600;margin:12px 0 4px}input,textarea,select{width:100%;border:1px solid var(--line);background:#fafbf8;border-radius:6px;padding:9px;color:var(--ink)}textarea{resize:vertical;min-height:110px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.toolbar{display:flex;gap:10px;margin-bottom:16px}.toolbar input{flex:1}.toolbar select{width:155px}.board{display:grid;grid-template-columns:repeat(5,minmax(145px,1fr));gap:12px;overflow:auto;align-items:start}.column{background:#eaece5;border-radius:10px;padding:10px;min-height:310px}.colhead{display:flex;justify-content:space-between;padding:4px 2px 12px;font-weight:600;font-size:12px}.count{background:white;border-radius:10px;padding:0 7px}.card{padding:13px;background:white;border:1px solid #dfe4dc;border-radius:9px;margin-bottom:9px;cursor:pointer;box-shadow:0 2px 3px #163e2d05}.card:hover{border-color:#83a18d}.card strong{display:block;font-size:13px}.card p{font-size:11px;color:var(--muted);margin:7px 0}.tag{display:inline-block;font-size:10px;background:#eef4eb;color:#396245;border-radius:4px;padding:2px 6px;margin:3px 3px 0 0}.warn{background:#fff2d9;color:#8e6122}.urgent{background:#fbe5df;color:#9e3e27}.empty{font-size:12px;color:var(--muted);padding:30px 5px;text-align:center}.notice{padding:10px 14px;border-radius:8px;margin-bottom:18px;background:#e9f0e4;display:none;white-space:pre-wrap}.notice.error{background:#fbe5df;color:#9e3e27}#queue{margin-top:20px}#queue .card{display:inline-block;vertical-align:top;width:220px;margin-right:10px}.hint{font-size:11px!important;color:var(--muted)}dialog{border:0;border-radius:14px;width:min(750px,94vw);max-height:90vh;box-shadow:0 20px 100px #0004;padding:26px}dialog::backdrop{background:#163e2d77}.close{float:right}.history{border-left:3px solid var(--gold);padding:10px 15px;margin:15px 0;background:#f8f8f3;white-space:pre-wrap}.summary{white-space:pre-wrap}.foot{margin-top:25px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between}#draft{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}[hidden]{display:none!important}@media(max-width:1100px){.workspace{grid-template-columns:290px 1fr}.board{grid-template-columns:repeat(5,160px)}}@media(max-width:750px){.workspace{display:block}.panel{margin-bottom:20px}.stats{grid-template-columns:1fr 1fr}header{padding:20px}.topline{align-items:start}.foot{display:block}}
-</style></head><body>
-<header><div class="logo"><div class="mark">B</div><div><h1>BIAI / Enquiry desk</h1><p>A clear next step for every conversation.</p></div></div><span class="tag">TASK 01 · SAMPLE DEMO</span></header>
-<main><div class="topline"><div><div class="eyebrow">Your team's workspace</div><h2>Conversations into connections.</h2><p style="color:var(--muted)">Capture, review, and follow up — in one place.</p></div><div class="actions"><button id="summaryBtn">AI snapshot</button><button id="syncBtn">Sync to Google Sheets</button><button id="exportBtn">Export JSON</button><button id="refreshBtn">↻ Refresh</button></div></div>
-<div id="notice" class="notice" role="status"></div><div class="stats"><div class="stat"><b id="s1">0</b><span>Sales contacts</span></div><div class="stat"><b id="s2">0</b><span>Enquiries captured</span></div><div class="stat"><b id="s3">0</b><span>Follow-ups overdue · 48h</span></div><div class="stat"><b id="s4">0</b><span>Need a phone number</span></div></div>
-<div class="workspace"><aside class="panel"><h3>＋ Capture an enquiry</h3><p>Paste a message. Review the AI draft before saving.</p>
-<label for="sample">Try supplied sample</label><select id="sample"><option value="">Select one of 20 enquiries…</option></select>
-<div class="two"><div><label for="name">Sender name</label><input id="name" placeholder="If known"></div><div><label for="phone">Phone</label><input id="phone" placeholder="Keep leading zero"></div></div>
-<label for="channel">Source</label><select id="channel"><option>WhatsApp</option><option>Facebook Messenger</option><option>Facebook comment</option><option>Website form</option><option>Phone call note</option></select>
-<label for="message">Original message</label><textarea id="message" placeholder="Bangla, Banglish, or English…" maxlength="10000"></textarea>
-<div class="actions"><button class="primary" id="analyzeBtn">✦ Extract & draft reply</button></div><p class="hint">Gemma 4 · 31B cloud through local Ollama. No replies are sent automatically.</p>
-<div id="draft" hidden><h3>Review AI draft</h3><label for="dname">Name</label><input id="dname"><label for="dphone">Phone</label><input id="dphone"><label for="program">Programme</label><select id="program"><option>unknown</option><option>bootcamp</option><option>fellowship</option><option>corporate training</option></select><div class="two"><div><label for="category">Queue</label><select id="category"><option>sales</option><option>support</option><option>spam</option><option>job</option><option>other</option></select></div><div><label for="priority">Priority</label><select id="priority"><option>normal</option><option>high</option></select></div></div><label for="reply">Suggested reply · editable</label><textarea id="reply"></textarea><p id="warnings"></p><button class="primary" id="saveBtn">Save reviewed enquiry</button></div>
-<hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><button id="loadBtn">Load all 20 samples with AI</button><p class="hint">Processes sequentially. Re-running skips saved samples and preserves stage changes.</p><p id="loadProgress" class="hint"></p></aside>
-<section><div class="toolbar"><input id="search" aria-label="Search contacts" placeholder="Search names, phone numbers, messages…"><select id="filter" aria-label="Programme filter"><option value="">All programmes</option><option>bootcamp</option><option>fellowship</option><option>corporate training</option><option>unknown</option></select></div><div class="board" id="board"></div><div id="queue"><h3>Service & other enquiries</h3><p class="hint">Support, spam, careers, and other requests stay visible outside the sales pipeline.</p><div id="queueCards"></div></div></section></div>
-<div class="foot"><span>Fictional sample data only · All times displayed in Asia/Dhaka</span><span>Google Sheets sync is optional · Human review before sending</span></div></main>
-<dialog id="details"><button class="close" onclick="this.closest('dialog').close()">Close</button><div id="detailBody"></div></dialog>
-<script>
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let state={contacts:[],stages:['New','Contacted','Interested','Paid','Lost']},samples=[],draft=null,requestId=null,selectedSample=null,busy=false;
-const overdue=c=>!['Paid','Lost'].includes(c.status)&&c.category!=='spam'&&Date.now()-Date.parse(c.last_contacted_at||c.last_received_at||c.created_at)>48*3600000;
-const date=s=>s?new Date(s).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'}):'Not contacted';
-function notice(s,error=false){$('notice').textContent=s;$('notice').className='notice'+(error?' error':'');$('notice').style.display='block';}
-async function api(route,body){
-  const response = await fetch('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const result = await response.json();
-  if (!response.ok || result.error) {
-    const details = `${result.error || ''} ${result.detail || ''}`;
-    if (route === 'ai' && /bad gateway|gateway timeout|service unavailable|due to timeout/i.test(details)) {
-      throw Error('The AI service is temporarily unavailable. Wait a moment and try again. Your enquiry is still in the form.');
-    }
-    throw Error(result.error || 'Request failed');
-  }
-  return result;
-}
-function card(c){return `<article class="card" tabindex="0" role="button" data-id="${esc(c.id)}"><strong>${esc(c.name)}</strong><span class="tag">${esc(c.program)}</span>${c.category!=='sales'?`<span class="tag">${esc(c.category)}</span>`:''}${overdue(c)?'<span class="tag warn">48h overdue</span>':''}${c.priority==='high'?'<span class="tag urgent">High priority</span>':''}${!c.phone?'<span class="tag warn">Missing phone</span>':''}<p>${esc(c.summary)}</p><p>${esc(c.channel)} · ${c.history.length} message${c.history.length===1?'':'s'}</p></article>`;}
-function render(){const all=state.contacts,sales=all.filter(c=>c.category==='sales');$('s1').textContent=sales.length;$('s2').textContent=state.enquiry_count||0;$('s3').textContent=all.filter(overdue).length;$('s4').textContent=all.filter(c=>!c.phone&&c.category!=='spam').length;const q=$('search').value.toLowerCase(),f=$('filter').value;const visible=all.filter(c=>(!f||c.program===f)&&JSON.stringify(c).toLowerCase().includes(q));$('board').innerHTML=state.stages.map(s=>{const cs=visible.filter(c=>c.category==='sales'&&c.status===s);return `<div class="column"><div class="colhead"><span>${s}</span><span class="count">${cs.length}</span></div>${cs.map(card).join('')||'<div class="empty">No contacts here yet</div>'}</div>`}).join('');$('queueCards').innerHTML=visible.filter(c=>c.category!=='sales').map(card).join('')||'<p class="hint">No other enquiries captured yet.</p>';document.querySelectorAll('[data-id]').forEach(el=>{el.onclick=()=>details(el.dataset.id);el.onkeydown=e=>{if(e.key==='Enter')details(el.dataset.id)}});}
-async function refresh(){state=await api('state',{action:'list'});render();}
-function invalidate(){draft=null;requestId=null;$('draft').hidden=true;selectedSample=null;$('sample').value='';}
-['name','phone','channel','message'].forEach(k=>$(k).addEventListener('input',invalidate));
-function payload(s){return {name:s['sender name'],phone:s.phone,channel:s.channel,message:s.message,received_at:s['received at'].replace(' ','T')+'+06:00',sample_id:s.id};}
-$('sample').onchange=()=>{draft=null;$('draft').hidden=true;selectedSample=samples.find(s=>s.id===$('sample').value)||null;if(selectedSample){const p=payload(selectedSample);for(const k of ['name','phone','channel','message'])$(k).value=p[k];}};
-$('analyzeBtn').onclick=async()=>{try{$('analyzeBtn').disabled=true;draft=null;$('draft').hidden=true;notice('Reading the enquiry with Gemma…');const body=selectedSample?payload(selectedSample):Object.fromEntries(['name','phone','channel','message'].map(k=>[k,$(k).value]));const j=await api('ai',body);draft=j.draft;requestId=crypto.randomUUID();$('dname').value=draft.name;$('dphone').value=draft.phone;for(const k of ['program','category','priority','reply'])$(k).value=draft[k];$('warnings').textContent=draft.warnings.join(' ');$('draft').hidden=false;notice('Draft ready. Review the fields and reply, then save.');}catch(e){notice(e.message,true)}finally{$('analyzeBtn').disabled=false}};
-$('saveBtn').onclick=async()=>{if(!draft)return;try{$('saveBtn').disabled=true;const d={...draft,name:$('dname').value,phone:$('dphone').value};for(const k of ['program','category','priority','reply'])d[k]=$(k).value;state=await api('state',{action:'save',draft:d,request_id:requestId});render();$('draft').hidden=true;draft=null;notice(state.duplicate?'This sample was already saved.':'Enquiry saved. Reply remains a draft.');}catch(e){notice(e.message,true)}finally{$('saveBtn').disabled=false}};
-function details(id){const c=state.contacts.find(c=>c.id===id);$('detailBody').innerHTML=`<div class="eyebrow">${esc(c.id)} · ${esc(c.category)}</div><h2>${esc(c.name)}</h2><p>${esc(c.phone||'No phone supplied')} · ${esc(c.program)}</p><p class="hint">Last contacted: ${date(c.last_contacted_at)}</p><label>Stage</label><select id="stage">${state.stages.map(s=>`<option ${s===c.status?'selected':''}>${s}</option>`).join('')}</select><label><input id="contacted" type="checkbox" style="width:auto"> Mark a real follow-up as completed now</label><label><input id="verified" type="checkbox" style="width:auto"> I have independently verified payment (required for Paid)</label><button class="primary" id="updateBtn">Update contact</button><h3>Conversation history</h3>${c.history.map(h=>`<div class="history"><span class="hint">${date(h.received_at)} · ${esc(h.channel)}</span><p>${esc(h.message)}</p><span class="hint">Reply draft — ${c.language==='English'?'English':'বাংলা'}</span><p>${esc(h.reply||'No reply — spam')}</p></div>`).join('')}`;$('updateBtn').onclick=async()=>{try{$('updateBtn').disabled=true;state=await api('state',{action:'update',id,status:$('stage').value,mark_contacted:$('contacted').checked,payment_verified:$('verified').checked});render();$('details').close();notice('Contact updated.');}catch(e){notice(e.message,true)}finally{$('updateBtn').disabled=false}};$('details').showModal();}
-$('loadBtn').onclick=async()=>{if(busy)return;busy=true;$('loadBtn').disabled=true;$('analyzeBtn').disabled=true;let failures=[];try{await refresh();const existing=new Set(state.contacts.flatMap(c=>c.history.map(h=>h.sample_id)));for(const [i,s] of samples.entries()){$('loadProgress').textContent=`${i+1} / ${samples.length} · ${s['sender name']}`;if(existing.has(s.id))continue;try{const {draft:d}=await api('ai',payload(s));state=await api('state',{action:'save',draft:d,request_id:'sample-'+s.id});render();}catch(e){failures.push(s.id+': '+e.message)}}notice(failures.length?'Some samples failed. Retry to process missing samples. '+failures.join('; '):'All 20 samples are saved. Rafi’s repeat enquiry is in the same contact history.',!!failures.length);}catch(e){notice(e.message,true)}finally{busy=false;$('loadBtn').disabled=false;$('analyzeBtn').disabled=false;$('loadProgress').textContent='Sample load finished.'}};
-function formatSnapshot(text){
-  return esc(text)
-    .replace(/^[ \t]*[-*][ \t]+/gm,'• ')
-    .replace(/`([^`\n]+)`|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g,(_,code,bold,italic)=>{
-      if(code!==undefined)return `<code>${code}</code>`;
-      if(bold!==undefined)return `<strong>${bold}</strong>`;
-      return `<em>${italic}</em>`;
-    });
-}
-$('summaryBtn').onclick=async()=>{try{$('summaryBtn').disabled=true;notice('Preparing the AI snapshot…');const j=await api('ai',{action:'summary'});$('detailBody').innerHTML='<h2>AI pipeline snapshot</h2><p class="hint">Generated from saved contacts. Review before sharing.</p><div class="summary">'+formatSnapshot(j.summary)+'</div>';$('details').showModal();notice('Snapshot ready.');}catch(e){notice(e.message,true)}finally{$('summaryBtn').disabled=false}};
-const syncButton = $('syncBtn');
-syncButton.onclick = async () => {
-  syncButton.disabled = true;
-  syncButton.textContent = 'Syncing…';
-  notice('Syncing saved contacts to Google Sheets…');
-  try {
-    const result = await api('sync', {action:'sync'});
-    if (!Number.isInteger(result.synced)) throw Error('Sync did not return a completion status. Check the n8n execution.');
-    notice(result.synced ? `Synced ${result.synced} contact${result.synced === 1 ? '' : 's'} to Google Sheets.` : 'No saved contacts to sync.');
-  } catch (error) {
-    notice(error.message, true);
-  } finally {
-    syncButton.disabled = false;
-    syncButton.textContent = 'Sync to Google Sheets';
-  }
-};
-$('exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='biai-crm-backup.json';a.click();URL.revokeObjectURL(a.href)};$('refreshBtn').onclick=()=>refresh().catch(e=>notice(e.message,true));$('search').oninput=render;$('filter').onchange=render;
-(async()=>{try{samples=await(await fetch('/samples')).json();for(const s of samples){const o=document.createElement('option');o.value=s.id;o.textContent=s.id+'. '+s['sender name'];$('sample').appendChild(o)}await refresh()}catch(e){notice(e.message,true)}})();
-</script></body></html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BIAI • Enquiry desk</title>
+    <style>
+        :root {
+            --bg: #f5f5f0;
+            --ink: #20352c;
+            --muted: #718077;
+            --green: #285b43;
+            --line: #dce1d8;
+            --gold: #dfb75f
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px/1.5 'Segoe UI', Arial, sans-serif
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 9px 14px;
+            background: white;
+            color: var(--ink)
+        }
+
+        button:hover {
+            border-color: var(--green)
+        }
+
+        button:disabled {
+            opacity: .45;
+            cursor: wait
+        }
+
+        .primary {
+            background: var(--green);
+            color: white;
+            border-color: var(--green)
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #163e2d;
+            color: white;
+            padding: 23px 4vw
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0;
+            letter-spacing: -.6px
+        }
+
+        header p {
+            margin: 3px 0 0;
+            color: #c4d7c9;
+            font-size: 12px
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        .mark {
+            background: var(--gold);
+            color: #163e2d;
+            font-weight: 900;
+            padding: 10px;
+            border-radius: 12px
+        }
+
+        main {
+            max-width: 1600px;
+            padding: 25px 4vw;
+            margin: auto
+        }
+
+        .topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 700
+        }
+
+        h2 {
+            font-size: 25px;
+            letter-spacing: -.7px;
+            margin: 4px 0
+        }
+
+        p {
+            margin: 6px 0
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 20px 0
+        }
+
+        .stat {
+            border: 1px solid var(--line);
+            background: white;
+            border-radius: 12px;
+            padding: 15px 20px
+        }
+
+        .stat b {
+            display: block;
+            font-size: 29px;
+            font-weight: 600
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 24px
+        }
+
+        .panel {
+            border: 1px solid var(--line);
+            background: white;
+            border-radius: 12px;
+            padding: 20px
+        }
+
+        .panel h3 {
+            margin: 0 0 14px;
+            font-size: 16px
+        }
+
+        .panel p {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 12px 0 4px
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            border: 1px solid var(--line);
+            background: #fafbf8;
+            border-radius: 6px;
+            padding: 9px;
+            color: var(--ink)
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px
+        }
+
+        .toolbar input {
+            flex: 1
+        }
+
+        .toolbar select {
+            width: 155px
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(145px, 1fr));
+            gap: 12px;
+            overflow: auto;
+            align-items: start
+        }
+
+        .column {
+            background: #eaece5;
+            border-radius: 10px;
+            padding: 10px;
+            min-height: 310px
+        }
+
+        .colhead {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 2px 12px;
+            font-weight: 600;
+            font-size: 12px
+        }
+
+        .count {
+            background: white;
+            border-radius: 10px;
+            padding: 0 7px
+        }
+
+        .card {
+            padding: 13px;
+            background: white;
+            border: 1px solid #dfe4dc;
+            border-radius: 9px;
+            margin-bottom: 9px;
+            cursor: pointer;
+            box-shadow: 0 2px 3px #163e2d05
+        }
+
+        .card:hover {
+            border-color: #83a18d
+        }
+
+        .card strong {
+            display: block;
+            font-size: 13px
+        }
+
+        .card p {
+            font-size: 11px;
+            color: var(--muted);
+            margin: 7px 0
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 10px;
+            background: #eef4eb;
+            color: #396245;
+            border-radius: 4px;
+            padding: 2px 6px;
+            margin: 3px 3px 0 0
+        }
+
+        .warn {
+            background: #fff2d9;
+            color: #8e6122
+        }
+
+        .urgent {
+            background: #fbe5df;
+            color: #9e3e27
+        }
+
+        .empty {
+            font-size: 12px;
+            color: var(--muted);
+            padding: 30px 5px;
+            text-align: center
+        }
+
+        .notice {
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            background: #e9f0e4;
+            display: none;
+            white-space: pre-wrap
+        }
+
+        .notice.error {
+            background: #fbe5df;
+            color: #9e3e27
+        }
+
+        #queue {
+            margin-top: 20px
+        }
+
+        #queue .card {
+            display: inline-block;
+            vertical-align: top;
+            width: 220px;
+            margin-right: 10px
+        }
+
+        .hint {
+            font-size: 11px !important;
+            color: var(--muted)
+        }
+
+        dialog {
+            border: 0;
+            border-radius: 14px;
+            width: min(750px, 94vw);
+            max-height: 90vh;
+            box-shadow: 0 20px 100px #0004;
+            padding: 26px
+        }
+
+        dialog::backdrop {
+            background: #163e2d77
+        }
+
+        .close {
+            float: right
+        }
+
+        .history {
+            border-left: 3px solid var(--gold);
+            padding: 10px 15px;
+            margin: 15px 0;
+            background: #f8f8f3;
+            white-space: pre-wrap
+        }
+
+        .summary {
+            white-space: pre-wrap
+        }
+
+        .foot {
+            margin-top: 25px;
+            font-size: 11px;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between
+        }
+
+        #draft {
+            border-top: 1px solid var(--line);
+            margin-top: 20px;
+            padding-top: 16px
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        @media(max-width:1100px) {
+            .workspace {
+                grid-template-columns: 290px 1fr
+            }
+
+            .board {
+                grid-template-columns: repeat(5, 160px)
+            }
+        }
+
+        @media(max-width:750px) {
+            .workspace {
+                display: block
+            }
+
+            .panel {
+                margin-bottom: 20px
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr
+            }
+
+            header {
+                padding: 20px
+            }
+
+            .topline {
+                align-items: start
+            }
+
+            .foot {
+                display: block
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <div class="mark">B</div>
+            <div>
+                <h1>BIAI / Enquiry desk</h1>
+                <p>A clear next step for every conversation.</p>
+            </div>
+        </div><span class="tag">TASK 01 · SAMPLE DEMO</span>
+    </header>
+    <main>
+        <div class="topline">
+            <div>
+                <div class="eyebrow">Your team's workspace</div>
+                <h2>Conversations into connections.</h2>
+                <p style="color:var(--muted)">Capture, review, and follow up — in one place.</p>
+            </div>
+            <div class="actions"><button id="summaryBtn">AI snapshot</button><button id="exportBtn">Export
+                    JSON</button><button id="refreshBtn">↻ Refresh</button></div>
+        </div>
+        <div id="notice" class="notice" role="status"></div>
+        <div class="stats">
+            <div class="stat"><b id="s1">0</b><span>Sales contacts</span></div>
+            <div class="stat"><b id="s2">0</b><span>Enquiries captured</span></div>
+            <div class="stat"><b id="s3">0</b><span>Follow-ups overdue · 48h</span></div>
+            <div class="stat"><b id="s4">0</b><span>Need a phone number</span></div>
+        </div>
+        <div class="workspace">
+            <aside class="panel">
+                <h3>＋ Capture an enquiry</h3>
+                <p>Paste a message. Review the AI draft before saving.</p>
+                <label for="sample">Try supplied sample</label><select id="sample">
+                    <option value="">Select one of 20 enquiries…</option>
+                </select>
+                <div class="two">
+                    <div><label for="name">Sender name</label><input id="name" placeholder="If known"></div>
+                    <div><label for="phone">Phone</label><input id="phone" placeholder="Keep leading zero"></div>
+                </div>
+                <label for="channel">Source</label><select id="channel">
+                    <option>WhatsApp</option>
+                    <option>Facebook Messenger</option>
+                    <option>Facebook comment</option>
+                    <option>Website form</option>
+                    <option>Phone call note</option>
+                </select>
+                <label for="message">Original message</label><textarea id="message"
+                    placeholder="Bangla, Banglish, or English…" maxlength="10000"></textarea>
+                <div class="actions"><button class="primary" id="analyzeBtn">✦ Extract & draft reply</button></div>
+                <p class="hint">Gemma 4 · 31B cloud through local Ollama. No replies are sent automatically.</p>
+                <div id="draft" hidden>
+                    <h3>Review AI draft</h3><label for="dname">Name</label><input id="dname"><label
+                        for="dphone">Phone</label><input id="dphone"><label for="program">Programme</label><select
+                        id="program">
+                        <option>unknown</option>
+                        <option>bootcamp</option>
+                        <option>fellowship</option>
+                        <option>corporate training</option>
+                    </select>
+                    <div class="two">
+                        <div><label for="category">Queue</label><select id="category">
+                                <option>sales</option>
+                                <option>support</option>
+                                <option>spam</option>
+                                <option>job</option>
+                                <option>other</option>
+                            </select></div>
+                        <div><label for="priority">Priority</label><select id="priority">
+                                <option>normal</option>
+                                <option>high</option>
+                            </select></div>
+                    </div><label for="reply">Suggested reply · editable</label><textarea id="reply"></textarea>
+                    <p id="warnings"></p><button class="primary" id="saveBtn">Save reviewed enquiry</button>
+                </div>
+                <hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><button id="loadBtn">Load all 20
+                    samples with AI</button>
+                <p class="hint">Processes sequentially. Re-running skips saved samples and preserves stage changes.</p>
+                <p id="loadProgress" class="hint"></p>
+            </aside>
+            <section>
+                <div class="toolbar"><input id="search" aria-label="Search contacts"
+                        placeholder="Search names, phone numbers, messages…"><select id="filter"
+                        aria-label="Programme filter">
+                        <option value="">All programmes</option>
+                        <option>bootcamp</option>
+                        <option>fellowship</option>
+                        <option>corporate training</option>
+                        <option>unknown</option>
+                    </select></div>
+                <div class="board" id="board"></div>
+                <div id="queue">
+                    <h3>Service & other enquiries</h3>
+                    <p class="hint">Support, spam, careers, and other requests stay visible outside the sales pipeline.
+                    </p>
+                    <div id="queueCards"></div>
+                </div>
+            </section>
+        </div>
+        <div class="foot"><span>Fictional sample data only · All times displayed in Asia/Dhaka</span><span>Google Sheets
+                sync is optional · Human review before sending</span></div>
+    </main>
+    <dialog id="details"><button class="close" onclick="this.closest('dialog').close()">Close</button>
+        <div id="detailBody"></div>
+    </dialog>
+    <script>
+        const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); let state = { contacts: [], stages: ['New', 'Contacted', 'Interested', 'Paid', 'Lost'] }, samples = [], draft = null, requestId = null, selectedSample = null, busy = false;
+        const overdue = c => !['Paid', 'Lost'].includes(c.status) && c.category !== 'spam' && Date.now() - Date.parse(c.last_contacted_at || c.last_received_at || c.created_at) > 48 * 3600000;
+        const date = s => s ? new Date(s).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka' }) : 'Not contacted';
+        function notice(s, error = false) { $('notice').textContent = s; $('notice').className = 'notice' + (error ? ' error' : ''); $('notice').style.display = 'block'; }
+        async function api(route, body) { const r = await fetch('/api/' + route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json(); if (!r.ok || j.error) throw Error(j.error || 'Request failed'); return j; }
+        function card(c) { return `<article class="card" tabindex="0" role="button" data-id="${esc(c.id)}"><strong>${esc(c.name)}</strong><span class="tag">${esc(c.program)}</span>${c.category !== 'sales' ? `<span class="tag">${esc(c.category)}</span>` : ''}${overdue(c) ? '<span class="tag warn">48h overdue</span>' : ''}${c.priority === 'high' ? '<span class="tag urgent">High priority</span>' : ''}${!c.phone ? '<span class="tag warn">Missing phone</span>' : ''}<p>${esc(c.summary)}</p><p>${esc(c.channel)} · ${c.history.length} message${c.history.length === 1 ? '' : 's'}</p></article>`; }
+        function render() { const all = state.contacts, sales = all.filter(c => c.category === 'sales'); $('s1').textContent = sales.length; $('s2').textContent = state.enquiry_count || 0; $('s3').textContent = all.filter(overdue).length; $('s4').textContent = all.filter(c => !c.phone && c.category !== 'spam').length; const q = $('search').value.toLowerCase(), f = $('filter').value; const visible = all.filter(c => (!f || c.program === f) && JSON.stringify(c).toLowerCase().includes(q)); $('board').innerHTML = state.stages.map(s => { const cs = visible.filter(c => c.category === 'sales' && c.status === s); return `<div class="column"><div class="colhead"><span>${s}</span><span class="count">${cs.length}</span></div>${cs.map(card).join('') || '<div class="empty">No contacts here yet</div>'}</div>` }).join(''); $('queueCards').innerHTML = visible.filter(c => c.category !== 'sales').map(card).join('') || '<p class="hint">No other enquiries captured yet.</p>'; document.querySelectorAll('[data-id]').forEach(el => { el.onclick = () => details(el.dataset.id); el.onkeydown = e => { if (e.key === 'Enter') details(el.dataset.id) } }); }
+        async function refresh() { state = await api('state', { action: 'list' }); render(); }
+        function invalidate() { draft = null; requestId = null; $('draft').hidden = true; selectedSample = null; $('sample').value = ''; }
+        ['name', 'phone', 'channel', 'message'].forEach(k => $(k).addEventListener('input', invalidate));
+        function payload(s) { return { name: s['sender name'], phone: s.phone, channel: s.channel, message: s.message, received_at: s['received at'].replace(' ', 'T') + '+06:00', sample_id: s.id }; }
+        $('sample').onchange = () => { draft = null; $('draft').hidden = true; selectedSample = samples.find(s => s.id === $('sample').value) || null; if (selectedSample) { const p = payload(selectedSample); for (const k of ['name', 'phone', 'channel', 'message']) $(k).value = p[k]; } };
+        $('analyzeBtn').onclick = async () => { try { $('analyzeBtn').disabled = true; draft = null; $('draft').hidden = true; notice('Reading the enquiry with Gemma…'); const body = selectedSample ? payload(selectedSample) : Object.fromEntries(['name', 'phone', 'channel', 'message'].map(k => [k, $(k).value])); const j = await api('ai', body); draft = j.draft; requestId = crypto.randomUUID(); $('dname').value = draft.name; $('dphone').value = draft.phone; for (const k of ['program', 'category', 'priority', 'reply']) $(k).value = draft[k]; $('warnings').textContent = draft.warnings.join(' '); $('draft').hidden = false; notice('Draft ready. Review the fields and reply, then save.'); } catch (e) { notice(e.message, true) } finally { $('analyzeBtn').disabled = false } };
+        $('saveBtn').onclick = async () => { if (!draft) return; try { $('saveBtn').disabled = true; const d = { ...draft, name: $('dname').value, phone: $('dphone').value }; for (const k of ['program', 'category', 'priority', 'reply']) d[k] = $(k).value; state = await api('state', { action: 'save', draft: d, request_id: requestId }); render(); $('draft').hidden = true; draft = null; notice(state.duplicate ? 'This sample was already saved.' : 'Enquiry saved. Reply remains a draft.'); } catch (e) { notice(e.message, true) } finally { $('saveBtn').disabled = false } };
+        function details(id) { const c = state.contacts.find(c => c.id === id); $('detailBody').innerHTML = `<div class="eyebrow">${esc(c.id)} · ${esc(c.category)}</div><h2>${esc(c.name)}</h2><p>${esc(c.phone || 'No phone supplied')} · ${esc(c.program)}</p><p class="hint">Last contacted: ${date(c.last_contacted_at)}</p><label>Stage</label><select id="stage">${state.stages.map(s => `<option ${s === c.status ? 'selected' : ''}>${s}</option>`).join('')}</select><label><input id="contacted" type="checkbox" style="width:auto"> Mark a real follow-up as completed now</label><label><input id="verified" type="checkbox" style="width:auto"> I have independently verified payment (required for Paid)</label><button class="primary" id="updateBtn">Update contact</button><h3>Conversation history</h3>${c.history.map(h => `<div class="history"><span class="hint">${date(h.received_at)} · ${esc(h.channel)}</span><p>${esc(h.message)}</p><span class="hint">Reply draft — ${c.language === 'English' ? 'English' : 'বাংলা'}</span><p>${esc(h.reply || 'No reply — spam')}</p></div>`).join('')}`; $('updateBtn').onclick = async () => { try { $('updateBtn').disabled = true; state = await api('state', { action: 'update', id, status: $('stage').value, mark_contacted: $('contacted').checked, payment_verified: $('verified').checked }); render(); $('details').close(); notice('Contact updated.'); } catch (e) { notice(e.message, true) } finally { $('updateBtn').disabled = false } }; $('details').showModal(); }
+        $('loadBtn').onclick = async () => { if (busy) return; busy = true; $('loadBtn').disabled = true; $('analyzeBtn').disabled = true; let failures = []; try { await refresh(); const existing = new Set(state.contacts.flatMap(c => c.history.map(h => h.sample_id))); for (const [i, s] of samples.entries()) { $('loadProgress').textContent = `${i + 1} / ${samples.length} · ${s['sender name']}`; if (existing.has(s.id)) continue; try { const { draft: d } = await api('ai', payload(s)); state = await api('state', { action: 'save', draft: d, request_id: 'sample-' + s.id }); render(); } catch (e) { failures.push(s.id + ': ' + e.message) } } notice(failures.length ? 'Some samples failed. Retry to process missing samples. ' + failures.join('; ') : 'All 20 samples are saved. Rafi’s repeat enquiry is in the same contact history.', !!failures.length); } catch (e) { notice(e.message, true) } finally { busy = false; $('loadBtn').disabled = false; $('analyzeBtn').disabled = false; $('loadProgress').textContent = 'Sample load finished.' } };
+        $('summaryBtn').onclick = async () => { try { $('summaryBtn').disabled = true; notice('Preparing the AI snapshot…'); const j = await api('ai', { action: 'summary' }); $('detailBody').innerHTML = '<h2>AI pipeline snapshot</h2><p class="hint">Generated from saved contacts. Review before sharing.</p><div class="summary">' + esc(j.summary) + '</div>'; $('details').showModal(); notice('Snapshot ready.'); } catch (e) { notice(e.message, true) } finally { $('summaryBtn').disabled = false } };
+        $('exportBtn').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'biai-crm-backup.json'; a.click(); URL.revokeObjectURL(a.href) }; $('refreshBtn').onclick = () => refresh().catch(e => notice(e.message, true));
+        $('search').oninput = render;
+        $('filter').onchange = render;
+        (async () => { try { samples = await (await fetch('/samples')).json(); for (const s of samples) { const o = document.createElement('option'); o.value = s.id; o.textContent = s.id + '. ' + s['sender name']; $('sample').appendChild(o) } await refresh() } catch (e) { notice(e.message, true) } })();
+    </script>
+</body>
+
+</html>

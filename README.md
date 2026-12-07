@@ -10,7 +10,7 @@ A small CRM for the 20 fictional BIAI enquiries. It captures sender, phone, sour
 - Main workflow: http://localhost:5678/workflow/BIAICRMTask1Demo
 - Optional Sheets workflow: http://localhost:5678/workflow/BIAICRMSheetsSync
 
-The main workflow is imported and published in your local `n8n` Docker container. The local Sheets workflow is configured and published for the dashboard button. On a fresh install, configure the Sheets workflow before publishing it. Ollama was started from your installed executable and `gemma4:31b-cloud` was registered and tested. The local Ollama API forwards inference requests to Ollama's cloud service, which requires internet access and Ollama sign-in.
+The main workflow is imported and published in your local `n8n` Docker container. The Sheets workflow is imported but requires setup. Ollama was started from your installed executable and `gemma4:31b-cloud` was registered and tested. Cloud inference runs on Ollama's service, through your local Ollama API; an internet connection and Ollama cloud sign-in are required. This does not run the 31B weights on your PC.
 
 The dashboard is a dependency-free Node.js companion served on **127.0.0.1:8787**. Start it again with `./Start-CRM.ps1` in PowerShell, or `node server.cjs` from this folder. Keep its terminal running. Start Docker Desktop and the existing n8n container if stopped. Start the Ollama app if port 11434 is unavailable. Do not run a second dashboard process while one already owns port 8787.
 
@@ -53,29 +53,25 @@ The dashboard/server contain no AI logic. `server.cjs` serves the page and sampl
 - Sample 11 is spam with no reply. Sample 20 goes to careers (`job`). Sample 13's free masterclass question goes to `other`.
 - Samples 2 and 7 retain the Bangla original, with a Bangla-script reply draft. No message is automatically translated over the original.
 
-## Sync to Google Sheets
+## Add Google Sheets later
 
-Click **Sync to Google Sheets** in the dashboard to copy the current CRM contacts to the configured spreadsheet. The sync updates matching rows by `id` and adds new contacts. The dashboard shows a count when the workflow completes or an error if it fails.
+This is an **optional one-way manual snapshot**, not the primary database or live two-way synchronization. The CRM already works without credentials.
 
 1. Create a Google spreadsheet with a tab named **Contacts**.
 2. Paste the header row from `sheets-headers.csv` into row 1. Set the phone column to **Plain text** so leading zeroes survive.
 3. Open **BIAI CRM — Optional Google Sheets Sync (configure first)**.
 4. In **Upsert Google Sheets by contact ID**, select your Google Sheets OAuth credential and replace `REPLACE_WITH_SPREADSHEET_ID` with your spreadsheet ID. Confirm the Contacts tab, automatic column mapping and matching column `id`.
-5. Publish the Sheets workflow, open the dashboard, and click **Sync to Google Sheets**. With the supplied sample data, check for 19 rows and two history messages for Rafi. You can also execute the workflow manually from n8n.
+5. Execute the workflow manually. Check that 19 rows are written for 20 sample enquiries, with two history messages for Rafi. Run again to verify rows update rather than append duplicates.
 
 | Sheets node | Purpose |
 |---|---|
 | Sync manually after setup | Starts a snapshot when you explicitly execute it. |
-| Dashboard sync request | Accepts the dashboard's POST request through the published webhook. |
-| Valid sync request? / Reject invalid sync request | Accepts a JSON request with `action: sync` and rejects other requests. |
 | Read saved CRM contacts | Calls the main workflow's state webhook over the container's localhost. |
 | One row per contact | Flattens contacts and serializes complete message history to `history_json`. |
-| Any contacts to sync? | Skips the Google Sheets call when the CRM is empty. |
-| Upsert Google Sheets by contact ID | Appends or updates by stable contact `id`. The portable export requires its own credential and spreadsheet setup. |
-| Return sync result / Return sync failure | Reports the contact count or directs you to the failed workflow execution. |
+| Upsert Google Sheets by contact ID | Appends or updates by stable contact `id`. Credentials deliberately omitted. |
 | Setup required | Explains configuration on the canvas. |
 
-Keep both workflows published when syncing from the dashboard. The CRM is the source of truth, and each sync can overwrite edits in matching spreadsheet rows.
+Keep the CRM workflow published when syncing. Stage changes made in Google Sheets do not flow back to n8n. Google errors do not change the CRM. The Sheets node has not been executed because credentials and a destination spreadsheet have not been provided.
 
 ## Files and validation
 

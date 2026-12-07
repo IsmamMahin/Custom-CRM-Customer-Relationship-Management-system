@@ -1,0 +1,143 @@
+{
+  "tested_at": "2026-11-03T16:19:34.169Z",
+  "provider": "native Ollama",
+  "checks": [
+    "saved contacts/history preserved",
+    "Banglish and Bangla replies in Bengali script",
+    "English reply",
+    "spam and job routing",
+    "AI snapshot",
+    "Gemini disconnected without credentials",
+    "Gemini output shape validated locally; Gemini API not called"
+  ],
+  "results": [
+    {
+      "sample_id": "1",
+      "draft": {
+        "message": "Assalamualaikum, apnader 3 day bootcamp er price koto? Payment kibhabe korbo?",
+        "name": "Rafi Ahmed",
+        "phone": "01711000001",
+        "channel": "WhatsApp",
+        "received_at": "2026-11-03T16:19:23.916Z",
+        "sample_id": null,
+        "program": "bootcamp",
+        "category": "sales",
+        "language": "Banglish",
+        "priority": "normal",
+        "summary": "Inquiry about the price and payment method for the 3-day bootcamp.",
+        "reply": "ওয়ালাইকুম আসসালাম। আমাদের ৩ দিনের বুটক্যাম্পের মূল্য এবং পেমেন্ট পদ্ধতি সম্পর্কে বিস্তারিত জানতে আমাদের সাথে থাকুন। আমাদের প্রতিনিধি খুব শীঘ্রই আপনার সাথে যোগাযোগ করে সব তথ্য জানিয়ে দেবেন।",
+        "status": "New",
+        "warnings": []
+      }
+    },
+    {
+      "sample_id": "2",
+      "draft": {
+        "message": "ফেলোশিপ প্রোগ্রামে ভর্তি হতে চাই। কবে শুরু হবে?",
+        "name": "Tahmina Akter",
+        "phone": "",
+        "channel": "Facebook Messenger",
+        "received_at": "2026-11-03T16:19:26.415Z",
+        "sample_id": null,
+        "program": "fellowship",
+        "category": "sales",
+        "language": "Bangla",
+        "priority": "normal",
+        "summary": "The user wants to enroll in the fellowship program and is asking about the start date.",
+        "reply": "নমস্কার তাহমিনা আক্তার, আমাদের ফেলোশিপ প্রোগ্রামে আগ্রহ দেখানোর জন্য ধন্যবাদ। প্রোগ্রামটি কবে শুরু হবে সে বিষয়ে বিস্তারিত জানাতে আমাদের টিমের একজন সদস্য খুব শীঘ্রই আপনার সাথে যোগাযোগ করবেন। অনুগ্রহ করে আপনার সাথে যোগাযোগ করার জন্য একটি ফোন নম্বর প্রদান করুন।",
+        "status": "New",
+        "warnings": [
+          "Missing phone — ask for a contact number."
+        ]
+      }
+    },
+    {
+      "sample_id": "3",
+      "draft": {
+        "message": "I run a 40-person textile company in Gazipur. We want AI training for our team. Can someone call me this week?",
+        "name": "Mahmud Hasan (Managing Director, Gazipur textile company)",
+        "phone": "01711000003",
+        "channel": "Website form",
+        "received_at": "2026-11-03T16:19:27.629Z",
+        "sample_id": null,
+        "program": "corporate training",
+        "category": "sales",
+        "language": "English",
+        "priority": "high",
+        "summary": "Managing Director of a textile company seeking AI training for a team of 40 people.",
+        "reply": "Dear Mr. Hasan, thank you for reaching out. We would be happy to discuss AI training for your team in Gazipur. Our team will contact you this week to understand your requirements and provide a tailored solution. We look forward to speaking with you.",
+        "status": "New",
+        "warnings": []
+      }
+    },
+    {
+      "sample_id": "7",
+      "draft": {
+        "message": "পেমেন্ট করেছি কিন্তু কোনো কনফার্মেশন পাইনি। আমার নাম ফারজানা রহমান। ২৫ তারিখে বিকাশে দিয়েছি।",
+        "name": "Farzana Rahman",
+        "phone": "01711000007",
+        "channel": "WhatsApp",
+        "received_at": "2026-11-03T16:19:28.763Z",
+        "sample_id": null,
+        "program": "unknown",
+        "category": "support",
+        "language": "Bangla",
+        "priority": "high",
+        "summary": "Payment made via bKash on the 25th but no confirmation received.",
+        "reply": "হ্যালো ফারজানা রহমান, আপনার পেমেন্ট সংক্রান্ত সমস্যার কথা জানানোর জন্য ধন্যবাদ। আমরা বিষয়টি খতিয়ে দেখছি। অনুগ্রহ করে আপনার পেমেন্টের ট্রানজেকশন আইডি বা স্ক্রিনশট প্রদান করুন যাতে আমাদের টিম দ্রুত এটি যাচাই করে আপনাকে নিশ্চিত করতে পারে।",
+        "status": "New",
+        "warnings": [
+          "Programme needs clarification.",
+          "Support queue: payment/refund requires human verification.",
+          "Excluded from sales pipeline."
+        ]
+      }
+    },
+    {
+      "sample_id": "11",
+      "draft": {
+        "message": "Earn 5000 USD every day with our crypto signals! Click bit.ly/xxxx now!!!",
+        "name": "Earn Crypto Daily",
+        "phone": "",
+        "channel": "Facebook comment",
+        "received_at": "2026-11-03T16:19:30.152Z",
+        "sample_id": null,
+        "program": "unknown",
+        "category": "spam",
+        "language": "English",
+        "priority": "normal",
+        "summary": "Crypto signal spam message promising daily earnings.",
+        "reply": "",
+        "status": "New",
+        "warnings": [
+          "Missing phone — ask for a contact number.",
+          "Programme needs clarification.",
+          "Excluded from sales pipeline."
+        ]
+      }
+    },
+    {
+      "sample_id": "20",
+      "draft": {
+        "message": "Looking for a job as an AI intern. Where do I apply?",
+        "name": "Arif Hossain",
+        "phone": "01711000019",
+        "channel": "Website form",
+        "received_at": "2026-11-03T16:19:31.112Z",
+        "sample_id": null,
+        "program": "unknown",
+        "category": "job",
+        "language": "English",
+        "priority": "normal",
+        "summary": "Applicant seeking an AI internship position.",
+        "reply": "Hello Arif, thank you for your interest in joining our team. Please send your updated CV and portfolio to our careers email address or keep an eye on our official LinkedIn page for open internship positions.",
+        "status": "New",
+        "warnings": [
+          "Programme needs clarification.",
+          "Excluded from sales pipeline."
+        ]
+      }
+    }
+  ],
+  "summary": "**BIAI CRM Weekly Snapshot**\n*As of: 2026-11-03*\n\n**Pipeline Overview (All-Time)**\n*   **Total Contacts:** 19\n*   **Categories:** Sales (14), Support (2), Other (1), Job (1), Spam (1)\n*   **Programs:** Corporate Training (3), Fellowship (3), Bootcamp (1), Unknown (11)\n*   **High Priority:** 4 contacts (Corporate Training leads and Support issues)\n\n**Recent Activity (Past 7 Days)**\n*   **Messages Received:** 0 (All provided history dates are from 2026-10-26 to 2026-10-27).\n\n**Critical Alerts**\n*   **Overdue Follow-ups:** 18 contacts have no `last_contacted_at` date or have not been contacted since 2026-11-03 (most were first contacted in late October).\n*   **Missing Phone Numbers:** 4 contacts (Tahmina Akter, Ishtiaq, Jahid, Nowshin).\n\n**Prioritized Actions**\n1.  **Urgent Support:** Resolve Habibur Rahman's refund request to prevent social media escalation.\n2.  **High-Value Sales:** Contact Kamrul Islam (Bank HR - 120 employees) and Mahmud Hasan (Textile MD - 40 employees) for corporate quotes.\n3.  **Payment Resolution:** Contact Farzana Rahman to verify bKash transaction ID for missing confirmation."
+}
